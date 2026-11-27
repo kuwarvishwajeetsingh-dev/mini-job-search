@@ -1,3 +1,7 @@
+[Live demo](https://mini-job-search.onrender.com/docs)
+
+Note: it runs on a free Render instance, so the first request after a quiet period can take up to a minute to wake up.
+
 # Mini Job Search
 
 A small semantic job search API using local embeddings, SQLite, and optional Gemini explanations.
