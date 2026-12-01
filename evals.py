@@ -15,7 +15,7 @@ CASES: list[tuple[str, str]] = [
     ("quality assurance automated tests", "QA"), ("ios swift mobile engineer", "iOS"),
 ]
 
-
+ 
 def main() -> None:
     """Score each query as a hit when a matching title appears in the top five."""
     with sqlite3.connect(DB_PATH) as db:

@@ -112,7 +112,7 @@ def explain_with_gemini(q: str, jobs: list[JobResult]) -> list[Recommendation] |
         prompt = ("Return only a JSON array, one object per job, with title, reason, "
                   "and integer match_percent from 0 to 100. Explain fit to this query: "
                   f"{q!r}. Jobs: {json.dumps([j.model_dump() for j in jobs])}")
-        response = client.models.generate_content(model="gemini-2.0-flash", contents=prompt,
+        response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt,
                                                    config={"response_mime_type": "application/json"})
         parsed = json.loads(response.text or "")
         explanations = [Recommendation.model_validate(item) for item in parsed]
