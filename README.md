@@ -31,6 +31,22 @@ uvicorn main:app --reload
 
 The first ingestion downloads the embedding model. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` to enable explanations; export it in your shell because the app does not load `.env` automatically.
 
+## Frontend
+
+The `frontend/` directory contains a React and Vite web app for searching the job catalog. It supports text queries, location and skill filters, selectable result counts, and optional AI explanations. Listings are synthetic.
+
+Start the API using the local steps above, then open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The frontend uses `VITE_API_URL` to find the API and defaults to `http://localhost:8000`. To change it, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` to the API base URL. `CORS_ORIGINS` controls which browser origins can call the API; it defaults to `http://localhost:5173` for local development. Set it on Render to your Vercel site URL (for example, `https://your-project.vercel.app`).
+
+To deploy the frontend on Vercel, set the project root to `frontend`, use `npm run build` as the build command and `dist` as the output directory, then set `VITE_API_URL` to the deployed API base URL. `VITE_` variables are public, so do not put secrets such as `GEMINI_API_KEY` in them.
+
 ## Docker
 
 ```bash
@@ -58,10 +74,6 @@ Sample `/search` response:
 
 When Gemini is unavailable, `/recommend` returns `llm_used: false` and one null reason per search result. With Gemini configured it returns validated reasons and match percentages.
 
-## Evaluation results
-
-Real result placeholder: run `python evals.py` to print the hit rate for ten hand-written queries.
-
 ## Limitations and what I'd improve
 
 - Brute-force comparison works for a small catalog; for scale, use a vector index such as pgvector or FAISS.
@@ -78,11 +90,9 @@ Create a **Docker web service** from this repository, then set `GEMINI_API_KEY` 
 
 ## Evaluation results
 
-Run `python evals.py` to reproduce.
+Run `python evals.py` to reproduce the smoke evaluation. It reports a hit rate at 5 of **10/10 (100%)** across ten hand-written queries and 120 synthetic jobs.
 
-Hit rate at 5: **10/10 (100%)** on 10 hand-written queries over 120 synthetic jobs.
-
-This is an easy benchmark: the queries and listings were written by the same author, and the data is synthetic. It checks that a job with the expected title appears in the top 5, nothing more.
+This is a small, easy benchmark: the queries and listings were written by the same author. A hit only means a listing with the expected title appears in the top five; it does not measure the quality of the full ranking.
 ## About this project
 
 Built as a learning project with AI-assisted coding (OpenAI Codex). I reviewed the code, ran the tests and evals, and I'm studying the internals (embeddings, cosine similarity, FastAPI).
